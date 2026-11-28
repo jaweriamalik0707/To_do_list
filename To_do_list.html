@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo List</title>
+
+    <!-- <link rel="stylesheet" href="style.css"> -->
+     <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111820;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    background-color: #1c2733;
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #344554;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+h1 {
+    color: #7dd3fc;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.container > p {
+    color: #aab8c5;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    background-color: #253443;
+    border: 1px solid #40566a;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #91a4b5;
+}
+
+input:focus {
+    border-color: #7dd3fc;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background-color: #38a9db;
+    color: #081722;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #7dd3fc;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background-color: #253443;
+    border: 1px solid #40566a;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.task p {
+    color: #edf6fc;
+    overflow-wrap: anywhere;
+}
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.edit {
+    background-color: #24465a;
+    color: #7dd3fc;
+}
+
+.edit:hover {
+    background-color: #32627c;
+}
+
+.delete {
+    background-color: #512e37;
+    color: #ffabb8;
+}
+
+.delete:hover {
+    background-color: #713d49;
+}
+
+#resetBtn {
+    width: 100%;
+    margin-top: 15px;
+    background-color: #24465a;
+    color: #7dd3fc;
+}
+
+#resetBtn:hover {
+    background-color: #32627c;
+}
+
+@media (max-width: 450px) {
+    .container {
+        padding: 20px;
+    }
+
+    .task {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+     </style>
+     
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Todo List</h1>
+
+        <p>Organize your tasks and get things done!</p>
+
+        <div class="input-area">
+
+            <input type="text" id="taskInput"
+            placeholder="Enter your task">
+
+            <button id="addBtn">Add Task</button>
+
+        </div>
+
+        <div id="taskList">
+
+        </div>
+
+        <button id="resetBtn">Reset All</button>
+
+    </div>
+
+    <!-- <script src="script.js"></script> -->
+    <script>
+
+let taskInput = document.getElementById("taskInput");
+let addBtn = document.getElementById("addBtn");
+let taskList = document.getElementById("taskList");
+let resetBtn = document.getElementById("resetBtn");
+
+
+function addTask() {
+
+    let taskText = taskInput.value.trim();
+    if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
+    let taskDiv = document.createElement("div");
+    taskDiv.className = "task";
+
+    let taskPara = document.createElement("p");
+    taskPara.textContent = taskText;
+
+    let actions = document.createElement("div");
+    actions.className = "task-actions";
+    let editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.className = "edit";
+    let deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete";
+    editBtn.addEventListener("click", function() {
+        let updatedTask = prompt(
+            "Edit your task:",
+            taskPara.textContent
+        );
+
+        if (updatedTask !== null && updatedTask.trim() !== "") {
+            taskPara.textContent = updatedTask.trim();
+        }
+    });
+    deleteBtn.addEventListener("click", function() {
+
+        taskDiv.remove();
+    });
+    actions.appendChild(editBtn);
+    actions.appendChild(deleteBtn);
+    taskDiv.appendChild(taskPara);
+    taskDiv.appendChild(actions);
+    taskList.appendChild(taskDiv);
+    taskInput.value = "";
+
+}
+addBtn.addEventListener("click", addTask);
+resetBtn.addEventListener("click", function() {
+    taskList.innerHTML = "";
+});
+taskInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        addTask();
+    }
+
+});
+
+    </script>
+</body>
+</html>
